@@ -1,0 +1,37 @@
+{
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+        "project":"./tsconfig.eslint.json",
+        "tsconfigRootDir":".",
+        "sourceType": "module"
+    },
+    "env":{
+        "node":true,
+        "es2022":true
+    },
+    "extends":[
+        "airbnb-base",
+        "plugin:@typescript-eslint/recommended-type-checked",
+        "plugin:@typescript-eslint/stylistic-type-checked",
+        "airbnb-typescript/base",
+        "plugin:promise/recommended",
+        "plugin:n/recommended",
+        "plugin:prettier/recommended"
+    ],
+    "plugins": [
+        "@typescript-eslint",
+        "import",
+        "promise",
+        "n",
+        "prettier"
+    ],
+    "settings": {
+        "import/resolver":{ "typescript": { "project": "./tsconfig.json" } },
+        "n.tryExtensions":[".ts",".mts",".cts",".js",".d.ts"]
+    },
+    "rules": {
+        "@typescript-eslint/no-misused-promises":"error",
+        "promise/catch-or-return":"error",
+        "n/no-process-env":"warn"
+    }
+}
